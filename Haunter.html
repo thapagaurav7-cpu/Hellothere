@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Haunter's Lair</title>
+
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at center, #150018, #000000);
+    font-family: 'UnifrakturCook', cursive;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* floating ghosts */
+
+.background span{
+    position:absolute;
+    font-size:45px;
+    opacity:0.25;
+    animation: floatGhost 15s linear infinite;
+}
+
+.background span:nth-child(1){left:10%;top:90%}
+.background span:nth-child(2){left:25%;top:95%}
+.background span:nth-child(3){left:60%;top:92%}
+.background span:nth-child(4){left:75%;top:94%}
+.background span:nth-child(5){left:40%;top:96%}
+.background span:nth-child(6){left:85%;top:93%}
+
+@keyframes floatGhost{
+    0%{transform:translateY(0)}
+    100%{transform:translateY(-120vh)}
+}
+
+/* container */
+
+.container{
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* larger Haunter */
+
+.haunter{
+    width:450px;
+    filter: drop-shadow(0 0 50px purple);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px)}
+    50%{transform:translateY(-25px)}
+    100%{transform:translateY(0px)}
+}
+
+/* gothic glowing message */
+
+.speech{
+    margin-top:40px;
+    font-size:38px;
+    padding:30px;
+    width:560px;
+    background:rgba(15,0,25,0.85);
+    border:1px solid #7a00ff;
+    border-radius:12px;
+    box-shadow:0 0 30px purple;
+
+    color:#d6b3ff;
+
+    text-shadow:
+        0 0 5px #b266ff,
+        0 0 10px #b266ff,
+        0 0 20px #8000ff,
+        0 0 40px #6600cc;
+}
+
+/* typing effect */
+
+.typing{
+    border-right:3px solid #a64dff;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{border-color:transparent}
+    50%{border-color:#a64dff}
+    100%{border-color:transparent}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+<span>👻</span>
+<span>💀</span>
+<span>👻</span>
+<span>💀</span>
+<span>👻</span>
+<span>💀</span>
+</div>
+
+<div class="container">
+
+<img class="haunter"
+src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/93.png">
+
+<div class="speech">
+<span id="text" class="typing"></span>
+</div>
+
+</div>
+
+<script>
+
+const message = "Hello... how are you? What brings you to my profile?";
+let i = 0;
+
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter,60);
+    }
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>
